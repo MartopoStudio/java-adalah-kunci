@@ -1,64 +1,56 @@
-Sesi 10 — Polymorphism (Polimorfisme)
+# Sesi 10 — Polymorphism (Hierarchical Inheritance & Method Overriding)
 
-Tujuan Pembelajaran
+## Deskripsi Proyek
+Program ini merupakan implementasi konsep **Polymorphism** (*Runtime Polymorphism*) pada mata kuliah **Pemrograman Berorientasi Objek (PBO)** menggunakan bahasa Java. Program mendemonstrasikan bagaimana satu perintah method yang sama (`bergerak()`) dapat menghasilkan perilaku yang berbeda-beda sesuai wujud kelas turunan (*subclass*) yang menjalankannya melalui mekanisme **Method Overriding (`@Override`)** pada struktur **Hierarchical Inheritance**.
 
-Memahami dan mengimplementasikan konsep Polymorphism (poly = banyak, morph = bentuk) dalam Pemrograman Berorientasi Objek menggunakan Java, di mana satu pemanggilan method yang sama dapat menghasilkan perilaku berbeda sesuai dengan tipe objek aktualnya.
+* **Package:** `PROYEKINDIVIDU.SESI10.Tugas`
 
-Daftar File
+---
 
-Hewan.java (Superclass): Kelas induk yang mendefinisikan atribut private (nama), atribut protected (habitat, jumlahKaki), Getter/Setter, serta method dasar bergerak() dan tampilkanInfo().
+## Struktur File & Peran Class
 
-Kucing.java (Subclass 1): Kelas turunan Hewan yang menimpa (override) perilaku bergerak() menjadi kebiasaan berjalan dan berlari di darat.
+| Nama File | Peran dalam OOP | Deskripsi Singkat |
+| :--- | :--- | :--- |
+| **`hewan.java`** | *Superclass* (Kelas Induk) | Menyimpan atribut umum (`nama`, `protected habitatasli`, `protected jumlahkaki`), *Getter/Setter* `nama`, constructor berparameter, serta method dasar `tampilkaninfo()` dan `bergerak()`. |
+| **`sapi.java`** | *Subclass 1* | Mewarisi `hewan` (`extends hewan`), menambahkan atribut `private String ras`, memanggil `super(...)`, dan melakukan `@Override` pada `bergerak()` dengan perilaku **terbang**. |
+| **`burung.java`** | *Subclass 2* | Mewarisi `hewan` (`extends hewan`), menambahkan atribut `private double rentangsayap`, memanggil `super(...)`, dan melakukan `@Override` pada `bergerak()` dengan perilaku **berenang**. |
+| **`ikan.java`** | *Subclass 3* | Mewarisi `hewan` (`extends hewan`), menambahkan atribut `private String jenisAir`, memanggil `super(...)`, dan melakukan `@Override` pada `bergerak()` dengan perilaku **berjalan**. |
+| **`main.java`** | *Main Class* | Menginstansiasi objek-objek *subclass* ke dalam referensi *superclass* (`hewan`), mengubah nama via `setNama()`, menyimpannya ke array `hewan[]`, dan mengeksekusi method secara polimorfik menggunakan perulangan `for-each`. |
 
-Burung.java (Subclass 2): Kelas turunan Hewan yang menimpa perilaku bergerak() menjadi kebiasaan terbang di udara.
+---
 
-Ikan.java (Subclass 3): Kelas turunan Hewan yang menimpa perilaku bergerak() menjadi kebiasaan berenang di perairan.
+## Konsep PBO yang Diterapkan
 
-Main.java (Driver Class): Kelas utama yang mendemonstrasikan Runtime Polymorphism melalui referensi bertipe induk (Hewan) dan pengelompokan objek dalam array Hewan[].
+1. **Hierarchical Inheritance (`extends`):** Satu kelas induk (`hewan`) diturunkan menjadi tiga kelas anak sejajar (`sapi`, `burung`, dan `ikan`).
+2. **Access Modifier (`protected` & `private`):**
+   * Atribut `habitatasli` dan `jumlahkaki` menggunakan `protected` sehingga dapat diakses langsung di dalam method kelas turunan.
+   * Atribut spesifik tiap anak (`ras`, `rentangsayap`, `jenisAir`) dikunci dengan `private` beserta method *Getter*-nya masing-masing.
+3. **Constructor Chaining (`super(...)`):** Setiap *subclass* mengirimkan nilai nama, habitat, dan jumlah kaki ke constructor kelas induk `hewan`.
+4. **Method Overriding (`@Override`):** Setiap kelas turunan menulis ulang implementasi method `bergerak()` milik `hewan` dengan perilaku masing-masing.
+5. **Runtime Polymorphism (Dynamic Method Dispatch):** Objek `sapi`, `burung`, dan `ikan` ditampung dalam satu array bertipe induk (`hewan[] daftarhewan`), dan saat `h.bergerak()` dipanggil, Java otomatis menjalankan method `@Override` milik objek aslinya.
 
-Konsep yang Diterapkan
+---
 
-Runtime Polymorphism (Upcasting)
+## Contoh Output Program
 
-Deklarasi objek menggunakan tipe referensi kelas induk (Hewan) untuk menampung instans dari berbagai kelas anak (Hewan hewan1 = new Kucing(...), Hewan hewan2 = new Burung(...), Hewan hewan3 = new Ikan(...)).
+```text
+Nama hewan: Moo si sapi
+Habitat: Udara
+Jumlah kaki: 4
+Habitat: Moo si sapi Ras Limousine Terbang menggunakan 4 Kaki 
+Nama hewan: Kicau
+Habitat: Perairan
+Jumlah kaki: 2
+Habitat: Kicau ada di Perairan Berenang menggunakan 2 Sayap 
+Nama hewan: Koi
+Habitat: Darat
+Jumlah kaki: 0
+Habitat: Koi ada di Darat Berjalan menggunakan 0 Kaki  karena menggunakan sirip 
+```
 
-Satu perintah pemanggilan h.bergerak() di dalam perulangan for-each secara dinamis mengeksekusi implementasi milik masing-masing subclass.
+---
 
-Method Overriding (@Override)
-
-Setiap subclass menulis ulang isi method bergerak() dari superclass Hewan dengan mempertahankan nama method, parameter, dan tipe kembalian yang sama persis.
-
-Access Modifier (private vs protected)
-
-private String nama: Dikunci di dalam Hewan.java sehingga kelas anak wajib mengaksesnya melalui method getNama().
-
-protected String habitat & protected int jumlahKaki: Diwariskan langsung sehingga dapat dipanggil secara langsung di dalam kelas anak (Kucing, Burung, Ikan).
-
-Contoh Output Konsol
-
-=== DEMONSTRASI POLYMORPHISM HABIT HEWAN ===
-Nama Hewan  : Milo Si Kucing
-Habitat     : Darat
-Jumlah Kaki : 4
-Habit       : Milo Si Kucing (Ras Persia) BERJALAN dan berlari dengan 4 kaki di Darat.
---------------------------------------------
-Nama Hewan  : Elang Jawa
-Habitat     : Udara
-Jumlah Kaki : 2
-Habit       : Elang Jawa TERBANG tinggi di Udara dengan rentang sayap 1.8 meter.
---------------------------------------------
-Nama Hewan  : Nemo
-Habitat     : Perairan
-Jumlah Kaki : 0
-Habit       : Nemo BERENANG menggunakan sirip di Perairan (Air Laut) tanpa kaki (0 kaki).
---------------------------------------------
-
-
-Cara Menjalankan Program
-
-Simpan kelima file (Hewan.java, Kucing.java, Burung.java, Ikan.java, dan Main.java) di dalam satu folder/package yang sama.
-
-Kompilasi dan jalankan file Main.java melalui NetBeans IDE atau terminal menggunakan perintah:
-
-javac *.java
-java Main
+## Cara Menjalankan Program
+1. Pastikan kelima file (`hewan.java`, `sapi.java`, `burung.java`, `ikan.java`, dan `main.java`) berada di dalam folder package `PROYEKINDIVIDU/SESI10/Tugas`.
+2. Buka proyek menggunakan **NetBeans IDE** atau IDE Java lainnya (JDK 25+ yang mendukung `IO.println`).
+3. Jalankan file **`main.java`** (*Run File* / `Shift + F6`).

@@ -4,8 +4,8 @@ Repositori ini berisi penyelesaian lengkap 5 soal latihan **Pertemuan 11: Except
 
 ## Identitas Mahasiswa
 * **Nama:** Melvin August Martopo
-* **NIM:** [Isi NIM]
-* **Kelas:** [Isi Kelas]
+* **NIM:** 20250801138
+* **Kelas:** CR001
 * **Mata Kuliah:** Pemrograman Berorientasi Objek (Java)
 * **Institusi:** Universitas Esa Unggul
 
@@ -43,10 +43,14 @@ E
 
 ### Soal 2 — Identifikasi Jenis Exception
 
-1. `int hasil = 15 / 0;` $ightarrow$ **`ArithmeticException`** (`java.lang.ArithmeticException`)
-2. `String nama = null; System.out.println(nama.length());` $ightarrow$ **`NullPointerException`** (`java.lang.NullPointerException`)
-3. `int nilai = Integer.parseInt("sepuluh");` $ightarrow$ **`NumberFormatException`** (`java.lang.NumberFormatException`)
-4. `int[] data = {1, 2}; System.out.println(data[5]);` $ightarrow$ **`ArrayIndexOutOfBoundsException`** (`java.lang.ArrayIndexOutOfBoundsException`)
+1. `int hasil = 15 / 0;` $
+ightarrow$ **`ArithmeticException`** (`java.lang.ArithmeticException`)
+2. `String nama = null; System.out.println(nama.length());` $
+ightarrow$ **`NullPointerException`** (`java.lang.NullPointerException`)
+3. `int nilai = Integer.parseInt("sepuluh");` $
+ightarrow$ **`NumberFormatException`** (`java.lang.NumberFormatException`)
+4. `int[] data = {1, 2}; System.out.println(data[5]);` $
+ightarrow$ **`ArrayIndexOutOfBoundsException`** (`java.lang.ArrayIndexOutOfBoundsException`)
 
 ---
 

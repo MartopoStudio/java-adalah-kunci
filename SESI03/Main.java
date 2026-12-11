@@ -1,10 +1,11 @@
+package PROYEKINDIVIDU.SESI03;
+
 import java.util.Scanner;
 
-// Sesi 2: Tipe Data, Variabel, Method, Ekspresi
-// Sesi 3: Control Statement (Switch-Case & If-Else)
+// Sesi 3: Control Statement
 public class Main {
 
-    void main() {
+    public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
         String namaklien;
@@ -23,7 +24,6 @@ public class Main {
         IO.print("Masukkan pilihanmu: ");
         int pilihan = input.nextInt();
 
-        // Control Statement: Switch-Case untuk pemilihan paket server
         switch (pilihan) {
             case 1:
                 jenisServer = "Minecraft RAM 10GB";
@@ -45,7 +45,6 @@ public class Main {
         IO.print("Masukkan Lama Sewa per Bulan: ");
         lamasewa = input.nextInt();
 
-        // Control Statement: If-Else untuk validasi lama sewa minimal 1 bulan
         if (lamasewa <= 0) {
             IO.println("Minimal sewa adalah 1 bulan!");
             System.exit(0);
@@ -53,7 +52,6 @@ public class Main {
 
         double hargaKotor = lamasewa * hargaperbulan;
 
-        // Control Statement: If-Else untuk perhitungan diskon 50% jika sewa >= 3 bulan
         if (lamasewa >= 3) {
             double diskon = hargaKotor * 0.5;
             totalharga = hargaKotor - diskon;

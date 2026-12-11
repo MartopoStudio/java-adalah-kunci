@@ -1,15 +1,14 @@
+package PROYEKINDIVIDU.SESI02;
+
 // Sesi 2: Tipe Data, Variabel, Method, dan Ekspresi
-// Konsep: Penggunaan tipe data (String, int, double), operator aritmatika, Math, dan method dasar
 public class Main {
 
-    // Method untuk menghitung total harga menggunakan ekspresi aritmatika
-    double hitungTotal(int lamasewa, double hargaperbulan) {
+    static double hitungTotal(int lamasewa, double hargaperbulan) {
         double total = lamasewa * hargaperbulan;
         return Math.round(total);
     }
 
-    // Method untuk menampilkan ringkasan transaksi
-    void tampilkanRingkasan(String namaklien, String jenisServer, int lamasewa, double totalharga) {
+    static void tampilkanRingkasan(String namaklien, String jenisServer, int lamasewa, double totalharga) {
         IO.println("=========================================");
         IO.println("RINGKASAN PENYEWAAN SERVER");
         IO.println("Nama Penyewa : " + namaklien);
@@ -19,14 +18,12 @@ public class Main {
         IO.println("=========================================");
     }
 
-    void main() {
-        // Deklarasi dan penugasan variabel dengan berbagai tipe data
+    public static void main(String[] args) {
         String namaklien = "Melvin";
         String jenisServer = "Minecraft RAM 10GB";
         int lamasewa = 2;
         double hargaperbulan = 250000.0;
 
-        // Pemanggilan method dan penyimpanan hasil ekspresi ke variabel
         double totalharga = hitungTotal(lamasewa, hargaperbulan);
 
         tampilkanRingkasan(namaklien, jenisServer, lamasewa, totalharga);

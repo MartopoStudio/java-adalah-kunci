@@ -1,8 +1,9 @@
-// Sesi 1: Introduction to Object Oriented Programming (Pengenalan PBO)
-// Konsep: Struktur dasar class, method main(), dan perintah output dasar
+package PROYEKINDIVIDU.SESI01;
+
+// Sesi 1: Introduction to Object Oriented Programming
 public class Main {
 
-    void main() {
+    public static void main(String[] args) {
         IO.println("=========================================");
         IO.println("   SISTEM PENYEWAAN SERVER GAME (UEU)    ");
         IO.println("=========================================");

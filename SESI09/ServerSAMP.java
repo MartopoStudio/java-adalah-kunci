@@ -1,12 +1,12 @@
-// Sesi 8 & 9: Hierarchical Inheritance (Subclass 3 yang mewarisi ServerGame)
+package PROYEKINDIVIDU.SESI09;
+
+// Sesi 9: Inheritance Details (@Override & super.method())
 public class ServerSAMP extends ServerGame {
 
-    // Atribut khusus milik paket SA-MP
     private String gamemode = "Roleplay (RP)";
     private int slotPemain = 100;
 
     public ServerSAMP() {
-        // Mengirim data paket SAMP ke constructor induk (ServerGame)
         super("SAMP - RAM 4GB NVME 1GB", 4, 1, 150000);
     }
 
@@ -17,7 +17,7 @@ public class ServerSAMP extends ServerGame {
 
     @Override
     public void tampilkanSpesifikasi() {
-        super.tampilkanSpesifikasi(); // Memanggil spesifikasi umum milik induk
+        super.tampilkanSpesifikasi();
         IO.println("Detail SA-MP     : Gamemode " + gamemode + " | Kapasitas " + slotPemain + " Slot");
     }
 }

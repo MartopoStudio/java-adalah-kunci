@@ -1,12 +1,12 @@
-// Sesi 8 & 9: Hierarchical Inheritance (Subclass 2 yang mewarisi ServerGame)
+package PROYEKINDIVIDU.SESI09;
+
+// Sesi 9: Inheritance Details (@Override & super.method())
 public class ServerCS2 extends ServerGame {
 
-    // Atribut khusus milik paket CS2
     private int tickRate = 128;
     private String region = "Singapore (SG)";
 
     public ServerCS2() {
-        // Mengirim data paket CS2 ke constructor induk (ServerGame)
         super("CS2 - RAM 8GB NVME 3GB", 8, 3, 550000);
     }
 
@@ -17,7 +17,7 @@ public class ServerCS2 extends ServerGame {
 
     @Override
     public void tampilkanSpesifikasi() {
-        super.tampilkanSpesifikasi(); // Memanggil spesifikasi umum milik induk
+        super.tampilkanSpesifikasi();
         IO.println("Detail CS2       : " + tickRate + "-Tick Competitive | Region " + region);
     }
 }

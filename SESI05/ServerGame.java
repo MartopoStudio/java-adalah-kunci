@@ -1,5 +1,6 @@
-// Sesi 5: Encapsulation (Concept)
-// Membungkus atribut dengan access modifier private serta menyediakan Getter & Setter
+package PROYEKINDIVIDU.SESI05;
+
+// Sesi 5: Encapsulation Concept
 public class ServerGame {
 
     private String namaklien;
@@ -8,7 +9,6 @@ public class ServerGame {
     private double hargaperbulan = 0.0;
     private double totalharga = 0.0;
 
-    // Setter Methods
     public void setnamaKlien(String nama) {
         this.namaklien = nama;
     }
@@ -25,7 +25,6 @@ public class ServerGame {
         this.hargaperbulan = harga;
     }
 
-    // Getter Methods
     public String getnamaKlien() {
         return this.namaklien;
     }
@@ -42,7 +41,6 @@ public class ServerGame {
         return this.totalharga;
     }
 
-    // Method perhitungan total biaya
     public void hitungtotal() {
         double hargaKotor = this.lamasewa * this.hargaperbulan;
 

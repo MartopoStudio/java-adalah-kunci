@@ -1,10 +1,11 @@
+package PROYEKINDIVIDU.SESI05;
+
 import java.util.Scanner;
 
-// Sesi 5: Encapsulation (Concept)
-// Mengakses dan mengubah data objek ServerGame melalui Setter dan Getter
+// Sesi 5: Encapsulation Concept
 public class Main {
 
-    void main() {
+    public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         ServerGame dataSewa = new ServerGame();
 

@@ -1,17 +1,15 @@
+package PROYEKINDIVIDU.SESI04;
+
 import java.util.Scanner;
 
-// Sesi 2: Tipe Data, Variabel, Method, Ekspresi
-// Sesi 3: Control Statement
-// Sesi 4: Function & Parameter (Returning Value & Void Function)
+// Sesi 4: Function & Parameter
 public class Main {
 
-    // Fungsi mengembalikan nilai (Returning Value) dengan Value Parameter
-    double hitungHargaKotor(int lama, double harga) {
+    static double hitungHargaKotor(int lama, double harga) {
         return lama * harga;
     }
 
-    // Fungsi mengembalikan nilai (Returning Value) untuk menghitung total akhir + diskon
-    double hitungTotalBiaya(double hargaKotor, int lama) {
+    static double hitungTotalBiaya(double hargaKotor, int lama) {
         if (lama >= 3) {
             double diskon = hargaKotor * 0.5;
             return hargaKotor - diskon;
@@ -20,8 +18,7 @@ public class Main {
         }
     }
 
-    // Fungsi tidak mengembalikan nilai (Void) dengan parameter untuk mencetak struk
-    void cetakStruk(String nama, String paket, int lama, double total) {
+    static void cetakStruk(String nama, String paket, int lama, double total) {
         IO.println("\nSTRUK PENYEWAAN SERVER");
         IO.println("Nama Penyewa : " + nama);
         IO.println("Paket Server : " + paket);
@@ -33,7 +30,7 @@ public class Main {
         IO.println("Terimakasih sudah menggunakan layanan kami!");
     }
 
-    void main() {
+    public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
         IO.print("Masukkan nama klien: ");
@@ -75,7 +72,6 @@ public class Main {
             System.exit(0);
         }
 
-        // Pemanggilan fungsi dengan mengirimkan argumen
         double hargaKotor = hitungHargaKotor(lamasewa, hargaperbulan);
         double totalharga = hitungTotalBiaya(hargaKotor, lamasewa);
 
